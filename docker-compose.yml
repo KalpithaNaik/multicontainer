@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: student-app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+    networks:
+      - student-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: student-redis
+    volumes:
+      - redis-data:/data
+    networks:
+      - student-net
+
+volumes:
+  redis-data:
+
+networks:
+  student-net:
